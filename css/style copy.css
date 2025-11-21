@@ -1,0 +1,72 @@
+@charset "utf-8";
+
+/*
+VARIABLES
+================================================ */
+:root {
+    --light-green: #d5edeb;
+    --green: #63dbd0;
+    --brown: #403632;
+    --light-grey: #eee;
+    --white: #fff;
+    --oswald-font: 'Oswald', sans-serif;
+}
+
+/* LYOUT
+======================================= */
+
+.wrapper{
+    max-width: 38rem;
+    margin: auto;
+    padding: 0 1rem;
+}
+
+#loading{
+    background-color: var(--light-grey);
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: grid;
+    place-items: center;
+    animation: fadeout 2s ease 1.2s forwards;
+}
+
+#loading-screen{
+    background-color: var(--light-green);
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    translate: 0 100vh;
+    animation: fadeout2 2s ease .8s forwards;
+}
+
+#loading p{
+    font-size: 2rem;
+    font-family: var(--oswald-font);
+    animation: textfade 1.2s ease .96s forwards;
+}
+
+@keyframes fadeout{
+    to{
+        opacity: 0;
+        visibility: hidden;
+    }
+}
+
+@keyframes fadeout2{
+    0%{
+        translate: 0 100vh;
+    }
+    50%{
+        translate: 0 0;
+    }
+    100%{
+        translate: 0 -100vh;
+    }
+}
+
+@keyframes textfade{
+    0%{opacity: 1;}
+    80%{opacity: 1;}
+    100%{opacity: 0;}
+}
